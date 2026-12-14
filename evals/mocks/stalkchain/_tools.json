@@ -2670,6 +2670,116 @@
     "idempotentHint": true,
     "openWorldHint": false
    }
+  },
+  {
+   "name": "stalkchain_quote",
+   "title": "Price a call before making it (free)",
+   "description": "What will this call cost, and can I afford it? Give a tool name and, optionally, the arguments you plan to send. Returns the estimated credits, the USD equivalent, the account's balance, whether it is affordable and whether it fits the account's daily spend cap, and checks the arguments against the tool's schema. Free: 0 credits, no upstream call. Use it before an expensive call or a loop of calls.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tool": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The tool to price, e.g. stalkchain_wallet_decode"
+     },
+     "params": {
+      "type": "object",
+      "additionalProperties": {},
+      "description": "The arguments you plan to send (optional): they are validated, nothing runs"
+     }
+    },
+    "required": [
+     "tool"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "stalkchain_wallet_decode",
+   "title": "Wallet decode: skill or luck, trading rule, linked wallets (Solana) - 2,500 credits",
+   "description": "Decodes a Solana wallet's trading: is this wallet skilled or just lucky (its picks tested against random coins it could have bought with the same rule), the rule it trades by in plain words (entry, take profit, cut losses, adds), linked wallets that trade with it (alts with the same owner, wallets that buy before or after it, copy bots in the same second), where it wins and loses (token age, size, market cap), its best and worst trades, and how confident the verdict is. Use it for 'is this wallet skilled or lucky', 'is this wallet worth following', 'who trades with this wallet', 'alt wallets or alts', 'is someone copy-trading this wallet', 'how many copy traders does this wallet have' (copyTraders: wallets that keep buying right after it, and same-block copy bots; a floor, from a sample of its tokens). For plain PnL and win rate use stalkchain_wallet_pnl; for every fill use stalkchain_wallet_trades; for a trader handle rather than an address use stalkchain_fomo_trader_report. Read-only: it changes nothing in any wallet or account. A wallet not analysed before takes 60-90 seconds to read: the first call answers 'call again in 30-60 seconds' (not charged) and later calls return the finished result. Solana wallets only.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "wallet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Solana wallet address (base58). 0x addresses are not supported."
+     }
+    },
+    "required": [
+     "wallet"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "stalkchain_wallet_trades",
+   "title": "Every buy and sell of any wallet (Solana or Robinhood Chain), in USD - 250 credits a page",
+   "description": "Fill-by-fill trade history for ANY wallet address, read from chain: Solana, or Robinhood Chain and the other EVM chains (pass a 0x address; chain defaults to robinhood). each buy and sell with its USD size, token amount, price and time, plus totals per token (bought, sold, net, average entry and exit, still holding). Works for whales and wallets with no tracked-trader account, and across every venue (Jupiter, Raydium, Pump, Meteora, the fomo app). Pass token to get one token's full history for the wallet, including the holding before and after each fill and whether a buy added to an existing position; without token you get the wallet's recent swaps across all tokens grouped by token. Use for 'what did this wallet buy and sell', 'exact fills in USD', 'did they add to their position'. For a tracked trader's handle use stalkchain_fomo_trader_swaps; for PnL totals only use stalkchain_wallet_pnl. 250 credits per page (a page is up to 1,000 swaps, or the whole history on one token for most wallets).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "wallet": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 64,
+      "description": "Wallet address: Solana, or EVM (0x...) with chain"
+     },
+     "token": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 64,
+      "description": "Only this token (Solana mint): full history with running holding"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "Fills to return (default 50; totals always count every fill read)"
+     },
+     "pages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Pages to read (default 1; 250 credits each)"
+     },
+     "chain": {
+      "type": "string",
+      "enum": [
+       "robinhood",
+       "ethereum",
+       "base",
+       "bsc",
+       "monad",
+       "hyperliquid"
+      ],
+      "description": "For a 0x address: robinhood (default), base, ethereum, bsc, monad or hyperliquid"
+     }
+    },
+    "required": [
+     "wallet"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
   }
  ]
 }
