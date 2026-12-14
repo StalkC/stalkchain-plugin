@@ -17,7 +17,7 @@ For a quick "should I copy them" check use **trader-check**; for habits from a t
 
 ## 2. Price the plan, then gather the record
 
-Prices from StalkChain's catalog: trader search 250, `stalkchain_wallet_pnl` 250 with `includeHoldings: false` (500 with holdings), `stalkchain_wallet_trades` 250 per page (one page by default, up to 5), one token's history 250, `stalkchain_token_early_buyers` 500, `stalkchain_wallet_decode` 2,500. Prices can change, so the free `stalkchain_quote` is the source of truth.
+Prices from StalkChain's catalog: trader search 250, `stalkchain_wallet_pnl` 500 (250 is charged with `includeHoldings: false`, but the quote reserves 500), `stalkchain_wallet_trades` 250 per page (one page by default, up to 5), one token's history 250, `stalkchain_token_early_buyers` 500, `stalkchain_wallet_decode` 2,500. Prices can change, so the free `stalkchain_quote` is the source of truth.
 
 **Budget.** The ceiling is 1,500 credits unless the user names another. Keep a running total of what has been charged and what is still planned.
 
@@ -26,10 +26,10 @@ Prices from StalkChain's catalog: trader search 250, `stalkchain_wallet_pnl` 250
 - **Decode retries.** A wallet never decoded answers "call again in 30–60 seconds" the first time and is not charged. Wait and call again, at most twice, and quote each call again first. Don't switch tools.
 - **Each extra page and each per-token history** is quoted and added to the total before the call.
 
-**The default pass (500–750 credits).** Tell the user the plan and its total before starting:
+**The default pass (750–1,000 credits by the quotes; usually 500–750 charged).** Tell the user the plan and its total before starting:
 
 1. A handle needs `stalkchain_fomo_search` first (250).
-2. `stalkchain_wallet_pnl` with `wallet`, `includeHoldings: false` and a fixed window in UTC, for example `start` 30 days ago and `end` today, both `YYYY-MM-DD` (250): realised and unrealised profit, win rate and total invested for that window.
+2. `stalkchain_wallet_pnl` with `wallet`, `includeHoldings: false` and a fixed window in UTC, for example `start` 30 days ago and `end` today, both `YYYY-MM-DD` (quoted 500, charged 250): realised and unrealised profit, win rate and total invested for that window.
 3. `stalkchain_wallet_trades` with `wallet` and `limit: 500` (250, one page): the newest buys and sells in USD with price and time, grouped by token.
 4. Only if it fits the budget: `stalkchain_wallet_trades` with `wallet` and `token` (250 each) for at most two trades that explain the playbook, showing the holding before and after each fill.
 5. Only if the rule hinges on launch timing and it fits the budget: `stalkchain_token_early_buyers` with one example mint (500).
