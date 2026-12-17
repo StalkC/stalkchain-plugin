@@ -206,22 +206,6 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=stalkchain&config=eyJ1cmwiOi
 skills under `skills/`, the three agents under `agents/` and the server in
 `.mcp.json`. No rules, hooks, commands or scripts.
 
-### Gemini CLI
-
-**Install.**
-
-```bash
-gemini extensions install https://github.com/StalkC/stalkchain-plugin
-```
-
-**Connect.** Start `gemini` and run `/mcp auth stalkchain`. Your browser opens
-the StalkChain sign-in page; approve access. No API key. On a server or over
-SSH, use an API key instead: see https://stalkchain.com/ai/gemini-cli.
-
-**What Gemini CLI loads from this package.** `gemini-extension.json` (the
-StalkChain server) and `GEMINI.md` (short usage rules for the model). Nothing
-else runs.
-
 ## Data and privacy
 
 Educational liquidity-pool questions can use the bundled read-only references without a connector call. Historical examples are not live verification; specific pool assessments require fresh evidence and may remain unknown.
