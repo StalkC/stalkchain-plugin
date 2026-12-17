@@ -1,0 +1,12 @@
+{
+  "name": "stalkchain",
+  "version": "1.3.7",
+  "description": "Crypto research for Gemini CLI: what FOMO's top traders are buying, token safety checks, trader and wallet PnL, smart-money flows on Solana, Base, BNB Chain, Ethereum, Monad, Hyperliquid and Robinhood Chain. Read-only: never trades or moves funds.",
+  "mcpServers": {
+    "stalkchain": {
+      "type": "http",
+      "url": "https://data.stalkchain.com/mcp/directory"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
