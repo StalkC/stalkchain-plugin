@@ -1,0 +1,16 @@
+{
+  "name": "stalkchain",
+  "displayName": "StalkChain",
+  "version": "1.4.0",
+  "description": "Review your saved alerts, seven days of API usage and remaining allowance on StalkChain, a crypto research service. Access is read-only.",
+  "author": { "name": "StalkChain", "email": "support@stalkchain.com" },
+  "homepage": "https://github.com/StalkC/stalkchain-plugin/tree/claude-account-v1.4.0",
+  "repository": "https://github.com/StalkC/stalkchain-plugin",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/StalkC/stalkchain-plugin/blob/claude-account-v1.4.0/README.md",
+  "supportUrl": "https://github.com/StalkC/stalkchain-plugin/blob/claude-account-v1.4.0/README.md#support",
+  "privacyPolicyUrl": "https://data.stalkchain.com/privacy",
+  "termsOfServiceUrl": "https://data.stalkchain.com/terms",
+  "license": "MIT",
+  "keywords": ["crypto", "account", "alerts", "api-usage"]
+}
