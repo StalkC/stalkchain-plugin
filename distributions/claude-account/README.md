@@ -1,43 +1,40 @@
 # StalkChain account review for Claude
 
-StalkChain is a crypto research service. This read-only plugin lets you check
-which of your saved alerts have fired, how many API calls failed in the past
-seven days and how much usage allowance you have left.
+StalkChain is a crypto research service. You can ask Claude about your
+saved alerts, recent API usage and remaining allowance. These checks are
+read-only and use no StalkChain credits.
 
 ## Connect your account
 
-For a local Claude Code session, check out the `claude-account-v1.4.0` tag
-and run `claude --plugin-dir .` from the checkout. If you already have this
-plugin in Claude, go straight to sign-in.
+Open the StalkChain connector in Claude and sign in to StalkChain. Check
+the account and app names on the consent screen, then approve read-only
+access. Claude can now answer questions about that account.
 
-1. Open the StalkChain connector in Claude. In Claude Code, use `/mcp`.
-2. Sign in to StalkChain and approve read-only access to your account.
-3. Ask one of the questions below, or run `/stalkchain:account-review` in
-   Claude Code for a summary of all three.
+## Questions to ask
 
-| Ask Claude | Tool | What you get |
-| --- | --- | --- |
-| Which of my StalkChain alerts are still active and which have fired? | `stalkchain_alert_list` | Saved conditions and alert status, with timestamps where available |
-| How many StalkChain API calls failed in the last seven days? | `stalkchain_usage_summary` | Total calls and failures for that period |
-| How much of my StalkChain allowance is left? | `stalkchain_account_status` | Remaining usage allowance |
+- Which of my StalkChain alerts are still active and which have fired?
+- How many of my API calls failed in the last seven days?
+- How many standard calls do I have left?
 
-## Data and limits
+## What Claude can see
 
-Claude connects to `https://data.stalkchain.com/mcp/account` using OAuth.
-Each tool takes no arguments. StalkChain uses the signed-in account to find
-your records. These checks do not consume your StalkChain allowance.
+StalkChain returns up to 50 saved alerts, with active alerts first and
+recently fired alerts next. A fired alert records a past event. It cannot
+tell you the current market price or whether a notification arrived.
 
-An alert shows a condition you saved. A fired alert records a past event.
-Neither tells you the current market price. This plugin makes no third-party
-lookups, changes no account settings and cannot trade, move funds or provide
-financial advice.
+Usage totals cover today and the previous six days in UTC. Claude can see
+the number of calls and failures, along with your remaining allowance in
+standard calls. Each request reads only records from your connected account.
+
+This plugin cannot change alerts, query third-party services, trade, move
+funds or provide financial advice.
 
 [Privacy policy](https://data.stalkchain.com/privacy) · [Terms of service](https://data.stalkchain.com/terms)
 
 ## Support
 
-If Claude asks you to sign in again, reconnect StalkChain and check that you
-selected the right account. If a request fails, retry it once. For persistent
-errors or security concerns, email [support@stalkchain.com](mailto:support@stalkchain.com)
-with the time of the error and your Claude app version. Leave out credentials
-and private account details.
+If Claude asks you to sign in again, reconnect StalkChain in Claude and
+check that you selected the right account. For persistent errors or security
+concerns, [contact StalkChain support](mailto:support@stalkchain.com).
+Include the time of the error and your Claude app version. Leave out private
+account details.
