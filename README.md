@@ -85,21 +85,28 @@ and sign in separately. StalkChain lookups use account credits.
 
 ### Build a ChatGPT upload archive
 
-For a manual upload in a compatible ChatGPT workspace, build an Agent Plugins
-archive from a committed checkout. This includes the existing provider-neutral
-manifest and MCP definition; upload/review availability depends on the workspace.
+From the repository root, run `python3 scripts/build-chatgpt.py` to validate
+and create `dist/stalkchain-chatgpt.zip`. The portable package includes the
+directory MCP connection, five research and alert skills, icons and license.
+It excludes local agents, executable files and other clients' manifests.
+The full skill set remains available in this repository. The build places
+`chatgpt/mcp.json` at the ZIP root because OpenAI requires authentication
+extensions that strict generic MCP 1.0 validators reject. It checks that
+both definitions point at the same server.
 
-```bash
-mkdir -p dist
-git archive --format=zip --output=dist/stalkchain-chatgpt.zip HEAD \
-  plugin.json mcp.json skills agents assets/icon.png assets/logo.png README.md LICENSE
-```
+For manual testing, use **Upload plugin archive** where your workspace offers
+it. For directory review, open [Plugins](https://platform.openai.com/plugins)
+in the owning project. Check for an existing draft before starting a new one.
+Use the verified publisher identity and upload the ZIP. Connect the directory
+server with OAuth, dynamic client registration and scope `mcp`. Compare the
+portal challenge with the existing deployment before changing anything.
+Review all scanned tools, including the two account alert writes.
 
-Upload `dist/stalkchain-chatgpt.zip` where your workspace offers **Upload plugin
-archive**. `mcp.json` keeps the remote server URL unchanged; the client discovers
-OAuth sign-in from the server's protected-resource and authorization metadata.
-An upload is not public directory approval. The archive-building command is a
-manual maintainer step; the plugin does not run it on installation.
+The manifest supplies five positive cases, three negative cases and release
+notes. Run them with a dedicated review account before submission. Add
+credentials and the private walkthrough link only in the review dashboard.
+See [OpenAI's submission instructions](https://developers.openai.com/plugins/deploy/submission).
+Uploading, submitting and publishing are separate steps.
 
 ### Package maintenance
 

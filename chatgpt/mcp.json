@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "stalkchain": {
+      "type": "streamable-http",
+      "url": "https://data.stalkchain.com/mcp/directory",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp"
+            ],
+            "authorizationUrl": "https://data.stalkchain.com/oauth/authorize",
+            "tokenUrl": "https://data.stalkchain.com/oauth/token",
+            "registrationUrl": "https://data.stalkchain.com/oauth/register"
+          }
+        }
+      }
+    }
+  }
+}
